@@ -1,0 +1,12 @@
+[package]
+name = "wots"
+version = "0.1.0"
+edition = "2021"
+description = "Educational Winternitz One-Time Signature (WOTS) implementation and CLI demo"
+license = "MIT"
+publish = false
+rust-version = "1.87"
+
+[dependencies]
+sha2 = "0.10"
+getrandom = "0.2"

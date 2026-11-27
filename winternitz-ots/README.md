@@ -450,7 +450,14 @@ goes further and removes the need to remember which keys you already used
 
 ## 11. Run the code
 
-You only need Python 3.9+. No packages to install.
+The same scheme is implemented twice, so pick the language you like:
+
+- **Python** (this folder): stdlib only, you need Python 3.9+.
+- **Rust** ([`rust/`](rust/README.md)): a library plus a `wots` command-line
+  app. It shows every step and can sign and verify real files. The compiler
+  itself stops you from signing twice with one key.
+
+### Python
 
 ```bash
 cd winternitz-ots
@@ -467,6 +474,22 @@ python3 -m unittest -v test_wots.py
 | [`toy_example.py`](toy_example.py) | 3-digit message, `w = 4`, prints every chain |
 | [`attacks.py`](attacks.py) | Attack 1: no checksum. Attack 2: key reuse |
 | [`test_wots.py`](test_wots.py) | Unit tests, including the RFC 8391 parameter values |
+
+### Rust
+
+```bash
+cd winternitz-ots/rust
+cargo run -- demo                 # keygen, sign, verify, tampered message
+cargo run -- toy                  # the hand example from section 7
+cargo run -- attack-no-checksum   # section 5
+cargo run -- attack-reuse         # section 10
+
+cargo run -- keygen alice                  # alice.sk + alice.pk
+cargo run -- sign alice.sk msg.txt         # msg.txt.sig, and alice.sk is destroyed
+cargo run -- verify alice.pk msg.txt       # VALID
+```
+
+All commands and the code layout are described in [`rust/README.md`](rust/README.md).
 
 ### Exercises
 
